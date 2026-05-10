@@ -5,7 +5,10 @@
         "context": ".."
     },
     "features": {
-        "ghcr.io/devcontainers/features/git:1": {}
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "lts"
+        }
     },
     "customizations": {
         "vscode": {
@@ -35,6 +38,7 @@
     },
     "postCreateCommand": "make dev-setup",
     "forwardPorts": [
+        5173,
         8000,
         8001
     ],
