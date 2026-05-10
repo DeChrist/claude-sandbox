@@ -38,17 +38,32 @@ make run-stream    # Streaming response (tokens printed live)
 ## Development Commands
 
 ```
-make dev-setup     Install / sync all dependencies (run once)
-make run-chat      Run samples/chat_completion.py
-make run-stream    Run samples/streaming_response.py
-make run-mcp-chat  Run samples/mcp_chat/main.py
-make test          pytest with coverage report
-make lint          Ruff lint with auto-fix
-make format        Black auto-format
-make type-check    mypy strict check
-make check         lint + type-check + test  (full quality gate)
-make clean         Remove .venv, caches, build artefacts
+make dev-setup       Install / sync all dependencies (run once)
+make run-chat        Run samples/chat_completion.py
+make run-stream      Run samples/streaming_response.py
+make run-mcp-chat    Run samples/mcp_chat/main.py
+make dev-mcp-server  Run MCP server with Inspector UI (Node required)
+make test            pytest with coverage report
+make lint            Ruff lint with auto-fix
+make format          Black auto-format
+make type-check      mypy strict check
+make check           lint + type-check + test  (full quality gate)
+make clean           Remove .venv, caches, build artefacts
 ```
+
+### MCP Inspector (interactive server testing)
+
+`make dev-mcp-server` launches the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) — a browser UI for calling tools, reading resources, and running prompts against a live MCP server.
+
+```bash
+make dev-mcp-server
+# Inspector prints a URL like:
+# http://localhost:6274/?MCP_PROXY_AUTH_TOKEN=<token>
+```
+
+Open that URL in your browser. VS Code detects and forwards the required ports (**6274** UI, **6277** proxy) automatically when the server starts.
+
+> The `HOST=0.0.0.0` env var is set in the Makefile target so VS Code's port forwarding can reach both processes (they default to IPv6-only `localhost`, which the dev container tunnel cannot reach).
 
 ## Project Structure
 

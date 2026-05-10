@@ -35,7 +35,7 @@ run-mcp-chat:
 	uv run python samples/mcp_chat/main.py
 
 dev-mcp-server:
-	uv run mcp dev samples/mcp_chat/mcp_server.py
+	HOST=0.0.0.0 uv run mcp dev samples/mcp_chat/mcp_server.py
 
 test:
 	uv run pytest tests/ -v --cov=src --cov-report=term-missing
