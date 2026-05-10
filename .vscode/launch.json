@@ -1,33 +1,36 @@
 {
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "Run: chat_completion",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/samples/chat_completion.py",
-      "python": "${workspaceFolder}/.venv/bin/python",
-      "envFile": "${workspaceFolder}/.env",
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Run: streaming_response",
-      "type": "debugpy",
-      "request": "launch",
-      "program": "${workspaceFolder}/samples/streaming_response.py",
-      "python": "${workspaceFolder}/.venv/bin/python",
-      "envFile": "${workspaceFolder}/.env",
-      "console": "integratedTerminal"
-    },
-    {
-      "name": "Pytest: all tests",
-      "type": "debugpy",
-      "request": "launch",
-      "module": "pytest",
-      "args": ["tests", "-v"],
-      "python": "${workspaceFolder}/.venv/bin/python",
-      "envFile": "${workspaceFolder}/.env",
-      "console": "integratedTerminal"
-    }
-  ]
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run: chat_completion",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/samples/chat_completion.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run: streaming_response",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/samples/streaming_response.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Pytest: all tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "tests",
+                "-v"
+            ],
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "integratedTerminal"
+        }
+    ]
 }
