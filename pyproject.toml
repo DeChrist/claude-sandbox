@@ -5,6 +5,8 @@ description = "Python AI samples running in VS Code Dev Containers"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "anthropic>=0.40",
+    "mcp[cli]>=1.8.0",
+    "prompt-toolkit>=3.0.51",
     "python-dotenv>=1.0",
     "pydantic-settings>=2.0",
 ]

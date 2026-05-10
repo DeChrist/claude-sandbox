@@ -20,6 +20,15 @@
             "console": "integratedTerminal"
         },
         {
+            "name": "Run: mcp_chat",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/samples/mcp_chat/main.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "integratedTerminal"
+        },
+        {
             "name": "Pytest: all tests",
             "type": "debugpy",
             "request": "launch",

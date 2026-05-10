@@ -2,13 +2,14 @@
 
 PYTHON = .venv/bin/python
 
-.PHONY: help dev-setup run-chat run-stream test lint format type-check check clean
+.PHONY: help dev-setup run-chat run-stream run-mcp-chat test lint format type-check check clean
 
 help:
 	@echo "Available commands:"
 	@echo "  make dev-setup     Install / sync all dependencies"
 	@echo "  make run-chat      Run the chat completion sample"
 	@echo "  make run-stream    Run the streaming response sample"
+	@echo "  make run-mcp-chat  Run the MCP chat sample"
 	@echo "  make test          Run tests with coverage"
 	@echo "  make lint          Ruff lint (auto-fix)"
 	@echo "  make format        Black auto-format"
@@ -28,6 +29,9 @@ run-chat:
 
 run-stream:
 	uv run python samples/streaming_response.py
+
+run-mcp-chat:
+	uv run python samples/mcp_chat/main.py
 
 test:
 	uv run pytest tests/ -v --cov=src --cov-report=term-missing

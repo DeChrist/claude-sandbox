@@ -41,6 +41,7 @@ make run-stream    # Streaming response (tokens printed live)
 make dev-setup     Install / sync all dependencies (run once)
 make run-chat      Run samples/chat_completion.py
 make run-stream    Run samples/streaming_response.py
+make run-mcp-chat  Run samples/mcp_chat/main.py
 make test          pytest with coverage report
 make lint          Ruff lint with auto-fix
 make format        Black auto-format
@@ -63,6 +64,12 @@ make clean         Remove .venv, caches, build artefacts
 ├── samples/
 │   ├── chat_completion.py   Single-turn Anthropic chat sample
 │   └── streaming_response.py  Live-streaming tokens sample
+│   └── mcp_chat/            MCP chat sample app (Anthropic + MCP)
+│       ├── main.py
+│       ├── mcp_client.py
+│       ├── mcp_server.py
+│       ├── core/
+│       └── README.md
 ├── src/
 │   ├── __init__.py
 │   ├── config.py            Typed env config + API key validation
@@ -93,6 +100,7 @@ Use the pre-configured VS Code debugger profiles:
 
 - **Run: chat_completion** — launch and step through `samples/chat_completion.py`
 - **Run: streaming_response** — launch and debug `samples/streaming_response.py`
+- **Run: mcp_chat** — launch and debug `samples/mcp_chat/main.py`
 - **Pytest: all tests** — run the full test suite inside the debugger
 
 Set a breakpoint anywhere in `.py` files and press `F5`.
