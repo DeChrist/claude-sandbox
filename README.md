@@ -95,6 +95,7 @@ Open that URL in your browser. VS Code detects and forwards the required ports (
 │   └── test_utils.py        Retry decorator tests
 ├── .env.example             Template — copy to .env, never commit .env
 ├── .gitignore
+├── LICENSE                  MIT license terms
 ├── Makefile                 Developer task commands
 ├── pyproject.toml           Project metadata + dependencies
 ├── uv.lock                  Reproducible dependency lockfile
@@ -158,3 +159,7 @@ The base image is multi-arch. If a package has ARM64 compatibility issues, add t
 ```
 
 This is slower but maximally compatible with x86_64-targeting packages.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
