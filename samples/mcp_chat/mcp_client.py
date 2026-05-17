@@ -1,5 +1,8 @@
+import resource
 import sys
 import asyncio
+import json
+from pydantic import AnyUrl
 from pathlib import Path
 from typing import Optional, Any
 from contextlib import AsyncExitStack
@@ -55,7 +58,15 @@ class MCPClient:
 
     async def read_resource(self, uri: str) -> Any:
         # TODO: Read a resource, parse the contents and return it
-        return []
+        result = await self.session().read_resource(AnyUrl(uri))
+        doc_resource = result.contents[0]
+        if isinstance(doc_resource, types.TextResourceContents):
+            if doc_resource.mime_type == "application/json":
+                return json.loads(doc_resource.text)
+            elif doc_resource.mime_type == "text/plain":
+                return doc_resource.text
+            else:
+                raise ValueError(f"Unsupported MIME type: {resource.mime_type}")
 
     async def cleanup(self):
         await self._exit_stack.aclose()
